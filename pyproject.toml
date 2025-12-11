@@ -1,0 +1,49 @@
+﻿[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "masteryos-core"
+version = "0.1.0"
+description = "Universal infrastructure for multi-tenant expert AI systems"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "MasteryMade", email = "jason@masterymade.com"}
+]
+keywords = ["ai", "multi-tenant", "fastapi", "infrastructure"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic>=2.11.0",
+    "pydantic-settings>=2.9.0",
+    "sqlalchemy>=2.0.0",
+    "supabase>=2.15.0",
+    "openai>=1.79.0",
+    "PyJWT>=2.10.0",
+    "python-dotenv>=1.1.0",
+    "httpx>=0.28.0",
+    "aiohttp>=3.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-mock>=3.14.0",
+    "black>=25.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+masteryos_core = ["py.typed"]
